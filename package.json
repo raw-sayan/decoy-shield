@@ -1,0 +1,23 @@
+{
+  "name": "decoy-shield-workspace",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Decoy Shield v0.2 workspace (SQLite backend behind storage interface)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=packages/sdk && npm run build --workspace=apps/demo-app",
+    "test:demo": "npm test --workspace=apps/demo-app",
+    "test:sdk": "npm test --workspace=packages/sdk",
+    "test": "npm run test:sdk && npm run test:demo",
+    "dev:demo": "npm run dev --workspace=apps/demo-app",
+    "seed:demo": "npm run seed --workspace=apps/demo-app",
+    "db:migrate": "node db/migrate.mjs",
+    "shield:init": "npm run build --workspace=packages/sdk && node packages/sdk/dist/src/cli/index.js init",
+    "shield:events": "npm run build --workspace=packages/sdk && node packages/sdk/dist/src/cli/index.js events",
+    "shield:unblock": "npm run build --workspace=packages/sdk && node packages/sdk/dist/src/cli/index.js unblock",
+    "shield:prune": "npm run build --workspace=packages/sdk && node packages/sdk/dist/src/cli/index.js prune"
+  }
+}
