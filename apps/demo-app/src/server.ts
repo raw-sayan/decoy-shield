@@ -1,6 +1,11 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { decoyShield, SqliteShieldStore } from '@decoy-shield/sdk';
+import {
+  ConsoleEmailSender,
+  decoyShield,
+  ResendEmailSender,
+  SqliteShieldStore,
+} from '@decoy-shield/sdk';
 import dotenv from 'dotenv';
 import { createApp } from './app.js';
 import { buildSeedRows } from './seedData.js';
@@ -36,12 +41,22 @@ async function start(): Promise<void> {
     .map((r) => r.trim())
     .filter(Boolean);
 
+  const emailSender =
+    process.env.RESEND_API_KEY && process.env.ALERT_EMAIL_FROM && process.env.ALERT_EMAIL_TO
+      ? new ResendEmailSender({
+          apiKey: process.env.RESEND_API_KEY,
+          from: process.env.ALERT_EMAIL_FROM,
+          to: process.env.ALERT_EMAIL_TO,
+        })
+      : new ConsoleEmailSender();
+
   const shieldMiddleware =
     hmacSecret.trim().length >= 16
       ? decoyShield({
           store: shieldStore,
           hmacSecret,
           decoyRoutes,
+          emailSender,
         })
       : undefined;
 

@@ -20,7 +20,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test dist/test/phase2.test.js"
+    "test": "npm run build && node --test dist/test/phase2.test.js dist/test/resend.test.js dist/test/postgres.test.js"
   },
   "dependencies": {
     "dotenv": "^16.6.1"

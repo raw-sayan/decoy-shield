@@ -5,9 +5,9 @@ Decoy Shield is a small defensive security package for a **Node.js (22.5+) + Exp
 > **Honest framing:** Decoy Shield v0.2 is **one layer of security** (an early-warning tripwire and blocker). It does **not** make an app "secure" or "unhackable". Pair it with normal security basics (authentication, authorization, input validation, rate limiting, and backups).
 
 > **Current status:**
-> - Uses **SQLite** locally (`node:sqlite`) behind a storage interface so Postgres/Supabase can be added later.
-> - **Emails currently only print to the console** (`ConsoleEmailSender`).
-> - **Postgres/Supabase adapter and the Rust cloud service (Phase 6) are NOT built yet.**
+> - **Email alerts:** Defaults to `ConsoleEmailSender`. Real **Resend** email alerts are built in (`ResendEmailSender`) — just add `RESEND_API_KEY`, `ALERT_EMAIL_FROM`, and `ALERT_EMAIL_TO` to `.env`.
+> - **Database:** Uses **SQLite** locally (`node:sqlite`) by default. A **`PostgresShieldStore`** adapter + RLS migration (`db/migrations/postgres/002_decoy_shield.sql`) are included (unit-tested with a fake pool; not yet run against a live Postgres/Supabase server here).
+> - **Rust cloud service (Phase 6):** Scaffolded and written in `services/cloud-service/` (`#![forbid(unsafe_code)]`, Axum + Tokio + SQLx). **Not compiled or tested locally yet** because Rust and C++ Build Tools are not installed on this machine.
 
 ---
 
